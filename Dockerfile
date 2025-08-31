@@ -18,7 +18,7 @@ RUN set -ex \
     && wget -O naiveproxy.tar.xz $(curl -s $URL | grep browser_download_url | egrep -o 'http.+\.tar.xz' | grep -i "$PLATFORM") \
     && tar xvf naiveproxy.tar.xz --strip-components 1
 
-FROM alpine
+FROM cgr.dev/chainguard/wolfi-base:latest
 COPY --from=source /root/naive /usr/local/bin/naive
 COPY config.json /etc/naive/config.json
 
